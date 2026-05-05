@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../models/filme_item.dart';
 
 class FilmesListView extends StatelessWidget {
@@ -9,11 +8,30 @@ class FilmesListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
+    // DESAFIO 1: Substituído ListView com for loop por ListView.builder.
+    // O ListView.builder constrói os itens sob demanda (lazy loading),
+    // ou seja, apenas os widgets visíveis na tela são criados.
+    // Isso evita desperdício de memória e processamento em listas grandes.
+    return ListView.builder(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-      children: <Widget>[
-        for (final FilmeItem filme in filmes)
-          Center(
+      itemCount: filmes.length,
+      itemBuilder: (context, index) {
+        final FilmeItem filme = filmes[index];
+
+        // DESAFIO 2: Envolvemos o card com InkWell para adicionar interatividade.
+        // O InkWell fornece feedback visual nativo do Material Design (efeito ripple)
+        // ao toque, e o onTap exibe um SnackBar com o título do filme selecionado.
+        return Center(
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('Você selecionou: ${filme.titulo}'),
+                  duration: const Duration(seconds: 2),
+                ),
+              );
+            },
             child: Container(
               width: 220,
               margin: const EdgeInsets.only(bottom: 16),
@@ -65,7 +83,8 @@ class FilmesListView extends StatelessWidget {
               ),
             ),
           ),
-      ],
+        );
+      },
     );
   }
 }

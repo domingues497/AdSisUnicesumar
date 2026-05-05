@@ -1,0 +1,26 @@
+COMO INICIAR (SERVIDOR/EXECUÇÃO) - unicesumar-mobile
+
+Este repositório tem um app Flutter em: flutter/app
+
+1) Abra um terminal (PowerShell) na pasta do projeto e entre no app Flutter:
+   cd flutter/app
+
+2) Verifique se o ambiente está OK:
+   flutter doctor
+
+3) Baixe as dependências:
+   flutter pub get
+
+4) Iniciar a execução (modo padrão: emulador/dispositivo conectado):
+   flutter run
+
+5) Iniciar no navegador (Chrome):
+   flutter run -d chrome
+
+6) Iniciar como "servidor" web (sem abrir navegador automaticamente):
+   flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8080
+
+   Depois acesse no navegador:
+   http://localhost:8080
+
+Para parar a execução/servidor: Ctrl + C no terminal.
